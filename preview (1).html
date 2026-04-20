@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para minha princesa 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px 20px;
+    display: none;
+}
+
+h1 {
+    font-size: 2.6em;
+    margin-top: 20px;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+.historia p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+button {
+    background: white;
+    color: #ff4d6d;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#startScreen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    color: white;
+    animation: cair linear infinite;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<div id="startScreen">
+    <h1>eu te amo minha princesa 💞</h1>
+    <button onclick="iniciar()">iniciar história 💌</button>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="container" id="conteudo">
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <h1>para minha princesa 💖</h1>
+    <p>uma história real, escrita com amor...</p>
+
+    <div class="historia">
+        <p>
+        tudo começou quando um garoto comum viveu o dia mais inesperado da vida dele:
+        ele conheceu uma garota extremamente linda.
+        </p>
+
+        <p>
+        naquele instante, algo dentro dele mudou.
+        não foi só atração… foi algo mais forte.
+        foi como se o mundo tivesse parado por um segundo.
+        </p>
+
+        <p>
+        com o passar dos dias, ele começou a conhecê-la melhor,
+        e percebeu que não era só beleza…
+        ela tinha algo diferente, algo que prendia a atenção dele de um jeito único.
+        </p>
+
+        <p>
+        tudo começou a fazer mais sentido.
+        os dias ficaram mais leves, mais felizes, mais coloridos.
+        até as coisas simples ganharam significado quando ele falava com ela.
+        </p>
+
+        <p>
+        sem perceber, ela virou o pensamento constante dele.
+        de manhã, de tarde, de noite… sempre ela.
+        </p>
+
+        <p>
+        o sentimento foi crescendo, forte e verdadeiro.
+        e cada dia que passa, ele se apaixona mais e mais,
+        como se fosse impossível diminuir o que sente.
+        </p>
+
+        <p>
+        hoje, eles estão juntos há 11 meses 💕
+        11 meses de momentos, risadas, aprendizado e amor.
+        </p>
+
+        <p>
+        e ele sabe…
+        isso é só o começo.
+        </p>
+
+        <p>
+        porque no futuro, ele quer tudo com ela:
+        estar junto nos dias bons e ruins,
+        construir uma vida,
+        casar,
+        e formar uma família linda ❤️
+        </p>
+
+        <p>
+        independente do tempo…
+        uma coisa nunca muda:
+        ela sempre vai ser a pessoa dele.
+        </p>
+    </div>
+
+    <button onclick="mensagemFinal()">clica aqui 💌</button>
+    <p id="msg"></p>
+
+</div>
+
+<script>
+
+function iniciar() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+
+    const musica = document.getElementById("musica");
+    musica.play();
+}
+
+// mensagem final
+function mensagemFinal() {
+    document.getElementById("msg").innerText =
+    "eu te escolheria em todas as versões da vida ❤️";
+}
+
+// corações
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+setInterval(criarCoracao, 400);
+
+</script>
+
+</body>
+</html>
